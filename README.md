@@ -1,3 +1,22 @@
+# Bounded error for the largest set with distinct sums of at most two distinct elements
+
+## Original statement
+
+For each positive integer $N$, let $F_2(N)$ be the largest size of a set $A\subseteq\{1,\ldots,N\}$ for which the sums $\sum_{a\in S}a$, taken over all subsets $S\subseteq A$ of size at most two, are pairwise distinct. Is it true that there are a real $C\ge0$ and a positive integer $N_0$ such that every integer $N$ satisfying $N\ge N_0$ satisfies
+$$
+\bigl|F_2(N)-\sqrt N\bigr|\le C?
+$$
+
+## Source or original work
+
+Paul Erdős, A survey of problems in combinatorial number theory (1980), printed pages 98–99, the definition of the extremal function and equation (7).
+
+## Definitions and assumptions
+
+The sums are indexed by subsets, so a two-element sum has distinct summands. The empty set contributes $0$. Each singleton sum must be distinct from each two-element sum. The maximum is taken over finite subsets of the integer interval, with both endpoints included.
+
+[Portal preparation and Lean input](lean/preparation/portal-publication/README.md)
+
 # Lean4Human Proof Workspace
 
 **English** · [简体中文](#简体中文)
