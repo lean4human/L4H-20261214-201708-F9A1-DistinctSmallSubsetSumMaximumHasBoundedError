@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "975adb8bcee0195441c83687e2f991598d0b723e0fc13cecfe2eb70608855a7b",
       "source": {
-        "revision": "f7ba4c2980f9de0ff79db41bc56efb7c83070bdd",
+        "revision": "1d1c6779aa9bfec8deb0c7d175821a05279b9fd3",
         "path": "README.md",
-        "sha256": "6d9744d0f18fe97ee8a9f5fe6f6083adcf0f4e5dd1bdc7f3c00072d1693f0785",
+        "sha256": "2953df95307af673215ead28b190a5e7c18d8dffaa094066c3a5413adb9d76d5",
         "authors": [
           "Paul Erdős",
           "Pál Turán"
