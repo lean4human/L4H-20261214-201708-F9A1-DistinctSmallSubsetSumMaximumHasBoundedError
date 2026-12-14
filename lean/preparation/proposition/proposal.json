@@ -1,0 +1,112 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $N$, let $F_2(N)$ be the largest size of a set $A\\subseteq\\{1,\\ldots,N\\}$",
+      "id": "positive-interval",
+      "lean_fragment": "(Finset.Icc 1 N).powerset",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the sums $\\sum_{a\\in S}a$, taken over all subsets $S\\subseteq A$ of size at most two",
+      "id": "zero-one-support",
+      "lean_fragment": "let small := A.powerset.filter (fun S : Finset ℕ => S.card ≤ 2)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each singleton sum must be distinct from each two-element sum.",
+      "id": "cross-size-injectivity",
+      "lean_fragment": "∀ S ∈ small, ∀ T ∈ small, S.sum id = T.sum id → S = T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The empty set contributes $0$.",
+      "id": "empty-sum",
+      "lean_fragment": "let small := A.powerset.filter (fun S : Finset ℕ => S.card ≤ 2)\n    ∀ S ∈ small, ∀ T ∈ small, S.sum id = T.sum id → S = T",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The maximum is taken over finite subsets of the integer interval, with both endpoints included.",
+      "id": "attained-maximum",
+      "lean_fragment": "((Finset.Icc 1 N).powerset.filter (fun A : Finset ℕ =>\n    let small := A.powerset.filter (fun S : Finset ℕ => S.card ≤ 2)\n    ∀ S ∈ small, ∀ T ∈ small, S.sum id = T.sum id → S = T)).sup Finset.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Is it true that there are a real $C\\ge0$ and a positive integer $N_0$ such that every integer $N$ satisfying $N\\ge N_0$ satisfies",
+      "id": "eventual-quantifiers",
+      "lean_fragment": "∃ C : ℝ, 0 ≤ C ∧ ∃ N₀ : ℕ, 0 < N₀ ∧ ∀ N : ℕ, N₀ ≤ N →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\bigl|F_2(N)-\\sqrt N\\bigr|\\le C?",
+      "id": "two-sided-real-error",
+      "lean_fragment": "|(F N : ℝ) - Real.sqrt (N : ℝ)| ≤ C",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1d1c6779aa9bfec8deb0c7d175821a05279b9fd3",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement defines the attained maximum over finite subsets and compares sums across one common family containing the empty set, singletons, and two-element subsets. It expresses the conjecture as one real error bound in both directions for every sufficiently large positive integer.",
+      "credit": "Paul Erdős published the question in his 1980 survey and explicitly credited Pál Turán as a joint proposer. The survey credits Sidon for the earlier sequence problem and identifies partial bounds by Erdős and Turán, Lindström, and Bose and Chowla.",
+      "motivation": "How many positive integers can be chosen from a finite interval if an observed sum uniquely identifies the subset of up to two elements that produced it? Erdős and Turán asked whether the largest possible size stays within a fixed distance of the square root of the interval length.",
+      "statement": "For each positive integer $N$, let $F_2(N)$ be the largest size of a set $A\\subseteq\\{1,\\ldots,N\\}$ for which the sums $\\sum_{a\\in S}a$, taken over all subsets $S\\subseteq A$ of size at most two, are pairwise distinct. Is it true that there are a real $C\\ge0$ and a positive integer $N_0$ such that every integer $N$ satisfying $N\\ge N_0$ satisfies\n$$\n\\bigl|F_2(N)-\\sqrt N\\bigr|\\le C?\n$$",
+      "title": "Bounded error for the largest set with distinct sums of at most two distinct elements"
+    },
+    "zh": {
+      "contribution": "形式化陈述对有限区间中的合格集合取可达到的最大基数。它将空集、单元素集和双元素集的和放在同一族中比较，并用同一个实常数约束所有充分大整数处的双向误差。",
+      "credit": "保罗·埃尔德什在一九八〇年的综述中记录这项猜想，并明确将它归于自己和帕尔·图兰。综述追溯了西顿早先的序列问题，也交代了两位猜想提出者、林德斯特伦以及玻色和乔拉所得的部分界。",
+      "motivation": "在一个有限正整数区间内选取若干整数，使任意至多两个所选整数的子集都能由它的和唯一辨认。埃尔德什和图兰问，这样的集合的最大基数与区间长度的平方根之差，能否一直控制在固定距离内。",
+      "statement": "对每个正整数 $N$，令 $F_2(N)$ 为满足以下条件的集合 $A\\subseteq\\{1,\\ldots,N\\}$ 的最大基数。遍历所有至多含两个元素的子集 $S\\subseteq A$，所得的和 $\\sum_{a\\in S}a$ 两两不同。是否存在实数 $C\\ge0$ 和正整数 $N_0$，使每个满足 $N\\ge N_0$ 的整数 $N$ 都有\n$$\n\\bigl|F_2(N)-\\sqrt N\\bigr|\\le C?\n$$",
+      "title": "至多两个不同元素的子集和两两不同时最大基数是否有常数误差"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-201708-F9A1-DistinctSmallSubsetSumMaximumHasBoundedError",
+  "review_scope": {
+    "boundary_cases": "空集、单元素集与二元素集都进入比较，三元素集超出上限。正区间排除零元素，端点允许出现。正门槛使自然数零点处的延伸无关。",
+    "correspondence": {
+      "conclusion": "对每个达到某个正门槛的上界，最大基数与该上界的实平方根之间的绝对差不超过同一个非负实常数。",
+      "correspondence": "候选族经两个双射保留合格条件与最大值。最终绝对值不等式按定义与原刊常数阶大 O 双向推出。",
+      "definitions": "严格递增序列与有限子集彼此对应，零一系数向量与其支撑子集彼此对应，两次变换分别保留项数及求和值。",
+      "hypotheses": "正整数上界、双端闭区间、系数只取零或一、系数之和至多为二，以及同一族中全部求和结果两两不同。",
+      "reviewer": "site-review-aFslJbviPR8eUff3lZkDmjo3-2QosBsRUNSlZp3Lc80",
+      "scope": "闭合命题固定的是一九八〇年式（7）和它在前页采用的有限子集定义。索引主问与上游固定 Lean 的标准 Sidon 主要问题及其常数误差变体分别保留自己的定义与量词。",
+      "source_statement": "Erdős 一九八〇年综述印本第 98 页末定义有限极值函数，第 99 页开首以式（7）提出取二时的常数误差猜想。"
+    },
+    "dependencies": "数学对应依赖 Mathlib 的有限区间、幂集、筛选、有限求和、自然数有限上确界和实平方根。源码给出闭合命题定义，题仓正式准入依相应固定候选的 CI 及同次运行产物验收。",
+    "domains": "上界、区间元素、子集和及基数在自然数中。渐近比较将基数和上界嵌入实数，再作实平方根、差及绝对值。",
+    "nonvacuity": "正区间始终存在单元素合格集，最大值可以达到。每个正门槛之后都有无限多个整数，误差约束因而作用于整个无限尾部。",
+    "preparer": "site-publication-1d1c6779aa9bfec8deb0c7d175821a05279b9fd3",
+    "reviewer": "site-review-aFslJbviPR8eUff3lZkDmjo3-2QosBsRUNSlZp3Lc80",
+    "source_sha256": "2953df95307af673215ead28b190a5e7c18d8dffaa094066c3a5413adb9d76d5",
+    "target_digest": "975adb8bcee0195441c83687e2f991598d0b723e0fc13cecfe2eb70608855a7b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul Erdős",
+      "Pál Turán"
+    ],
+    "locator": "Printed page 98 (PDF page 10) defines the extremal function. Equation (7) is on printed page 99 (PDF page 11).",
+    "path": "README.md",
+    "prior_credit": "Erdős explicitly credited Turán jointly for equation (7) in the 1980 survey. The coefficient restriction on the preceding page determines the subset-sum target.",
+    "revision": "1d1c6779aa9bfec8deb0c7d175821a05279b9fd3",
+    "sha256": "2953df95307af673215ead28b190a5e7c18d8dffaa094066c3a5413adb9d76d5"
+  },
+  "source_digest": "2953df95307af673215ead28b190a5e7c18d8dffaa094066c3a5413adb9d76d5",
+  "sources": {
+    "README.md": {
+      "sha256": "2953df95307af673215ead28b190a5e7c18d8dffaa094066c3a5413adb9d76d5"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop := (\nlet F : ℕ → ℕ := fun N =>\n  ((Finset.Icc 1 N).powerset.filter (fun A : Finset ℕ =>\n    let small := A.powerset.filter (fun S : Finset ℕ => S.card ≤ 2)\n    ∀ S ∈ small, ∀ T ∈ small, S.sum id = T.sum id → S = T)).sup Finset.card\n∃ C : ℝ, 0 ≤ C ∧ ∃ N₀ : ℕ, 0 < N₀ ∧ ∀ N : ℕ, N₀ ≤ N →\n  |(F N : ℝ) - Real.sqrt (N : ℝ)| ≤ C\n)\n",
+    "state": "preparing",
+    "target_digest": "975adb8bcee0195441c83687e2f991598d0b723e0fc13cecfe2eb70608855a7b"
+  },
+  "target_id": "proposition"
+}
