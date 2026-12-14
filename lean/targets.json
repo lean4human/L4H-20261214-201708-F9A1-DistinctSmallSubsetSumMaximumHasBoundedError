@@ -9,5 +9,34 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-201708-F9A1-DistinctSmallSubsetSumMaximumHasBoundedError",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "975adb8bcee0195441c83687e2f991598d0b723e0fc13cecfe2eb70608855a7b",
+      "source": {
+        "revision": "f7ba4c2980f9de0ff79db41bc56efb7c83070bdd",
+        "path": "README.md",
+        "sha256": "6d9744d0f18fe97ee8a9f5fe6f6083adcf0f4e5dd1bdc7f3c00072d1693f0785",
+        "authors": [
+          "Paul Erdős",
+          "Pál Turán"
+        ],
+        "locator": "Printed page 98 (PDF page 10) defines the extremal function. Equation (7) is on printed page 99 (PDF page 11).",
+        "prior_credit": "Erdős explicitly credited Turán jointly for equation (7) in the 1980 survey. The coefficient restriction on the preceding page determines the subset-sum target."
+      },
+      "reading": {
+        "en": {
+          "statement": "For each positive integer $N$, let $F_2(N)$ be the largest size of a set $A\\subseteq\\{1,\\ldots,N\\}$ for which the sums $\\sum_{a\\in S}a$, taken over all subsets $S\\subseteq A$ of size at most two, are pairwise distinct. Is it true that there are a real $C\\ge0$ and a positive integer $N_0$ such that every integer $N$ satisfying $N\\ge N_0$ satisfies\n$$\n\\bigl|F_2(N)-\\sqrt N\\bigr|\\le C?\n$$",
+          "title": "Bounded error for the largest set with distinct sums of at most two distinct elements",
+          "value": "The proposition preserves the subset-sum definition printed with the conjecture, including comparisons between singleton and two-element sums."
+        },
+        "zh": {
+          "statement": "对每个正整数 $N$，令 $F_2(N)$ 为满足以下条件的集合 $A\\subseteq\\{1,\\ldots,N\\}$ 的最大基数。遍历所有至多含两个元素的子集 $S\\subseteq A$，所得的和 $\\sum_{a\\in S}a$ 两两不同。是否存在实数 $C\\ge0$ 和正整数 $N_0$，使每个满足 $N\\ge N_0$ 的整数 $N$ 都有\n$$\n\\bigl|F_2(N)-\\sqrt N\\bigr|\\le C?\n$$",
+          "title": "至多两个不同元素的子集和两两不同时最大基数是否有常数误差",
+          "value": "这一命题保留猜想原刊的子集和定义，包括单元素和与双元素和之间的比较。"
+        }
+      }
+    }
+  }
 }
