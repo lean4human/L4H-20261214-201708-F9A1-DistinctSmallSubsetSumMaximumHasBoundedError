@@ -12,19 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "975adb8bcee0195441c83687e2f991598d0b723e0fc13cecfe2eb70608855a7b",
-      "source": {
-        "revision": "1d1c6779aa9bfec8deb0c7d175821a05279b9fd3",
-        "path": "README.md",
-        "sha256": "2953df95307af673215ead28b190a5e7c18d8dffaa094066c3a5413adb9d76d5",
-        "authors": [
-          "Paul Erdős",
-          "Pál Turán"
-        ],
-        "locator": "Printed page 98 (PDF page 10) defines the extremal function. Equation (7) is on printed page 99 (PDF page 11).",
-        "prior_credit": "Erdős explicitly credited Turán jointly for equation (7) in the 1980 survey. The coefficient restriction on the preceding page determines the subset-sum target."
-      },
       "reading": {
         "en": {
           "statement": "For each positive integer $N$, let $F_2(N)$ be the largest size of a set $A\\subseteq\\{1,\\ldots,N\\}$ for which the sums $\\sum_{a\\in S}a$, taken over all subsets $S\\subseteq A$ of size at most two, are pairwise distinct. Is it true that there are a real $C\\ge0$ and a positive integer $N_0$ such that every integer $N$ satisfying $N\\ge N_0$ satisfies\n$$\n\\bigl|F_2(N)-\\sqrt N\\bigr|\\le C?\n$$",
@@ -36,7 +23,44 @@
           "title": "至多两个不同元素的子集和两两不同时最大基数是否有常数误差",
           "value": "这一命题保留猜想原刊的子集和定义，包括单元素和与双元素和之间的比较。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "空集、单元素集与二元素集都进入比较，三元素集超出上限。正区间排除零元素，端点允许出现。正门槛使自然数零点处的延伸无关。",
+        "correspondence": {
+          "conclusion": "对每个达到某个正门槛的上界，最大基数与该上界的实平方根之间的绝对差不超过同一个非负实常数。",
+          "correspondence": "候选族经两个双射保留合格条件与最大值。最终绝对值不等式按定义与原刊常数阶大 O 双向推出。",
+          "definitions": "严格递增序列与有限子集彼此对应，零一系数向量与其支撑子集彼此对应，两次变换分别保留项数及求和值。",
+          "hypotheses": "正整数上界、双端闭区间、系数只取零或一、系数之和至多为二，以及同一族中全部求和结果两两不同。",
+          "reviewer": "site-review-aFslJbviPR8eUff3lZkDmjo3-2QosBsRUNSlZp3Lc80",
+          "scope": "闭合命题固定的是一九八〇年式（7）和它在前页采用的有限子集定义。索引主问与上游固定 Lean 的标准 Sidon 主要问题及其常数误差变体分别保留自己的定义与量词。",
+          "source_statement": "Erdős 一九八〇年综述印本第 98 页末定义有限极值函数，第 99 页开首以式（7）提出取二时的常数误差猜想。"
+        },
+        "dependencies": "数学对应依赖 Mathlib 的有限区间、幂集、筛选、有限求和、自然数有限上确界和实平方根。源码给出闭合命题定义，题仓正式准入依相应固定候选的 CI 及同次运行产物验收。",
+        "domains": "上界、区间元素、子集和及基数在自然数中。渐近比较将基数和上界嵌入实数，再作实平方根、差及绝对值。",
+        "evidence": {
+          "audit_sha256": "c2bc52cb1c78b9dfc4d74b58bb7621d54f1212718be9cb1eddc794a66e2f3eed",
+          "owner_pull_request": 1,
+          "proposal_sha256": "f1bb3ac1e727f03e59e6e5fc47a5eff4c7fbcaa19b0db6a54358aa86db60af19"
+        },
+        "nonvacuity": "正区间始终存在单元素合格集，最大值可以达到。每个正门槛之后都有无限多个整数，误差约束因而作用于整个无限尾部。",
+        "preparer": "site-publication-1d1c6779aa9bfec8deb0c7d175821a05279b9fd3",
+        "reviewer": "site-review-aFslJbviPR8eUff3lZkDmjo3-2QosBsRUNSlZp3Lc80",
+        "source_sha256": "2953df95307af673215ead28b190a5e7c18d8dffaa094066c3a5413adb9d76d5",
+        "target_digest": "975adb8bcee0195441c83687e2f991598d0b723e0fc13cecfe2eb70608855a7b"
+      },
+      "source": {
+        "authors": [
+          "Paul Erdős",
+          "Pál Turán"
+        ],
+        "locator": "Printed page 98 (PDF page 10) defines the extremal function. Equation (7) is on printed page 99 (PDF page 11).",
+        "path": "README.md",
+        "prior_credit": "Erdős explicitly credited Turán jointly for equation (7) in the 1980 survey. The coefficient restriction on the preceding page determines the subset-sum target.",
+        "revision": "1d1c6779aa9bfec8deb0c7d175821a05279b9fd3",
+        "sha256": "2953df95307af673215ead28b190a5e7c18d8dffaa094066c3a5413adb9d76d5"
+      },
+      "state": "ready",
+      "target_digest": "975adb8bcee0195441c83687e2f991598d0b723e0fc13cecfe2eb70608855a7b"
     }
   }
 }
